@@ -152,15 +152,20 @@
         rec.start();
     }
 
-    function speakText() {
-        const text = document.getElementById("output").value.replace(/\[.*?\]/g, "").replace(/[:)(_]/g, "");
-        if (!text.trim()) return;
+       function speakText() {
+        const text = document.getElementById("output").value.replace(/\[.*?\]/g, "").replace(/[:)(_]/g, "").trim();
+        if (!text) return;
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisSynthesisUtterance ? new SpeechSynthesisUtterance(text) : new window.SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const ruVoice = voices.find(v => v.lang.includes("ru"));
+        if (ruVoice) utter.voice = ruVoice;
         utter.lang = "ru-RU";
         utter.rate = 0.95;
         window.speechSynthesis.speak(utter);
     }
+
+
     function setSmile(smile, btn) { currentSmile = smile; document.querySelectorAll('.smile-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
     function randomFrom(str, count) { let s = ""; for (let i = 0; i < count; i++) s += str[Math.floor(Math.random() * str.length)]; return s; }
     function cleanProfanity(word) {
